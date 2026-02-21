@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+.fade-text {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1.5s ease;
+    max-width: 800px;
+    margin: 20px 0;
+    line-height: 1.8;
+    font-size: 20px;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.heart {
+    position: fixed;
+    color: #ff4d6d;
+    pointer-events: none;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+}
+
+.gallery {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.gallery img {
+    width: 250px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: 0.5s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+.final-text {
+    font-size: 28px;
+    max-width: 900px;
+    line-height: 1.9;
+}
+
+.big-ending {
+    font-size: 60px;
+    font-family: 'Playfair Display', serif;
+    margin-top: 40px;
+    animation: pulse 2s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+</style>
+</head>
+<body>
+
+<section>
+    <h1 class="fade-text">С Днём Рождения ❤️</h1>
+
+    <p class="fade-text">
+        Мы с тобой пережили многое. Были моменты, когда мы ссорились,
+        когда было сложно, когда казалось, что всё рушится.
+    </p>
+
+    <p class="fade-text">
+        И иногда мне правда стыдно за то, как я себя вёл.
+        За слова. За эмоции. За гордость.
+    </p>
+
+    <p class="fade-text">
+        Но несмотря ни на что — мы всё ещё вместе.
+        И я благодарен тебе за это.
+    </p>
+</section>
+
+<section>
+    <h2 class="fade-text">Наши моменты 📸</h2>
+
+    <div class="gallery fade-text">
+        <!-- ЗАМЕНИ src на свои фото -->
+        <img src="https://picsum.photos/400/600?random=1">
+        <img src="https://picsum.photos/400/600?random=2">
+        <img src="https://picsum.photos/400/600?random=3">
+    </div>
+</section>
+
+<section>
+    <p class="final-text fade-text">
+        Спасибо тебе за терпение.
+        Спасибо за то, что остаёшься рядом.
+        Спасибо за то, что ты есть.
+        
+        Я правда ценю это.
+        И я хочу становиться лучше — ради нас.
+    </p>
+
+    <div class="big-ending fade-text">
+        Я выбираю тебя. Всегда.
+    </div>
+</section>
+
+<script>
+
+// Плавное появление текста
+const elements = document.querySelectorAll('.fade-text');
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, { threshold: 0.2 });
+
+elements.forEach(el => observer.observe(el));
+
+// Сердечки при движении мыши
+document.addEventListener("mousemove", e => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+    heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+});
+
+// Лёгкий параллакс
+document.addEventListener("mousemove", e => {
+    const moveX = (e.clientX / window.innerWidth - 0.5) * 20;
+    const moveY = (e.clientY / window.innerHeight - 0.5) * 20;
+    document.body.style.backgroundPosition = `${moveX}px ${moveY}px`;
+});
+
+</script>
+
+</body>
+</html>
